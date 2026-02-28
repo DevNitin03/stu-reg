@@ -1,0 +1,164 @@
+/* Root tokens for quick branding tweaks */
+:root {
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --surface: #f2f4f7;
+  --text: #1f2937;
+  --text-subtle: #6b7280;
+  --primary: #4f46e5;       /* indigo-600 */
+  --primary-dark: #4338ca;    /* indigo-700 */
+  --border: #e5e7eb;
+  --shadow: 0 6px 20px rgba(0,0,0,.08);
+  --radius: 12px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: #f6f7fb;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.reg-form {
+  width: 100%;
+  max-width: 720px;
+  padding: 1rem;
+}
+
+/* Card wrapper for the form (gives a neat container) */
+.reg-form form {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+/* Title and subtitle spacing */
+.reg-form h3 {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+.reg-form .subtitle {
+  text-align: center;
+  color: var(--text-subtle);
+  margin-bottom: 1rem;
+}
+
+/* Form elements baseline */
+.form-check {
+  display: block;
+  margin-bottom: .75rem;
+}
+.form-check input[type="text"],
+.form-check input[type="email"],
+.form-check input[type="password"],
+.form-check input[type="date"],
+.form-check select,
+.form-check textarea {
+  width: 100%;
+  padding: .75rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-check textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.form-check input:focus,
+.form-check select:focus,
+.form-check textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+.form-check input[aria-invalid="true"],
+.form-check input.invalid {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, .15);
+}
+
+/* Radio groups: keep consistent spacing and alignment */
+.form-check input[type="radio"] {
+  margin-right: .5rem;
+}
+.form-check label {
+  margin-left: .25rem;
+  vertical-align: middle;
+  display: inline-block;
+}
+.div {
+  display: inline-block;
+  margin-bottom: .25rem;
+}
+.label {
+  display: block;
+  font-size: .9rem;
+  color: var(--text-subtle);
+  margin: .25rem 0 0.25rem;
+}
+
+/* Password confirmation grouping looks nicer as a pair on same row on wide screens */
+@media (min-width: 600px) {
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+  }
+}
+
+/* Submit button styling (Bootstrap already loaded, but we keep a custom look) */
+.btn {
+  width: 100%;
+  padding: .9rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 14px rgba(99,102,241,.4);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(99,102,241,.5); }
+.btn:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(99,102,241,.4); }
+
+/* Secondary actions if needed later */
+.btn-secondary {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* Small helper text and links */
+.helper {
+  font-size: .85rem;
+  color: var(--text-subtle);
+}
+.link {
+  color: var(--primary);
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+/* Small screens: ensure readable spacing */
+@media (max-width: 420px) {
+  .reg-form { padding: .5rem; }
+}
